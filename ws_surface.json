@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "channels": [
     {
       "name": "book",
@@ -60,18 +60,312 @@
   "command_events": [
     {
       "name": "authenticated",
+      "fields": [
+        {
+          "path": "e",
+          "type": "string",
+          "description": "event"
+        },
+        {
+          "path": "i",
+          "type": "string",
+          "description": "the id you sent with the command; omitted when you sent none"
+        },
+        {
+          "path": "T",
+          "type": "number",
+          "description": "time the message was sent, unix timestamp in milliseconds"
+        }
+      ],
+      "status": "released"
+    },
+    {
+      "name": "error",
+      "fields": [
+        {
+          "path": "e",
+          "type": "string",
+          "description": "event"
+        },
+        {
+          "path": "E",
+          "type": "array",
+          "description": "error messages"
+        },
+        {
+          "path": "E[]",
+          "type": "string",
+          "description": "one error message, starting with its error code, such as E-1004, when it has one"
+        },
+        {
+          "path": "i",
+          "type": "string",
+          "description": "the id you sent with the command; empty when you sent none"
+        },
+        {
+          "path": "T",
+          "type": "number",
+          "description": "time the message was sent, unix timestamp in milliseconds"
+        },
+        {
+          "path": "co",
+          "type": "number",
+          "description": "always 0; the error code is part of each message in E"
+        },
+        {
+          "path": "failed",
+          "type": "array",
+          "description": "subscriptions of the command that did not take effect; only on the error of a sub or unsub command in which no subscription took effect"
+        },
+        {
+          "path": "failed[]",
+          "type": "object",
+          "description": "one subscription that did not take effect"
+        },
+        {
+          "path": "failed[].index",
+          "type": "number",
+          "description": "position of the subscription in the subscriptions array of the command, starting at 0"
+        },
+        {
+          "path": "failed[].channel",
+          "type": "string",
+          "description": "channel of that subscription as you sent it, cut to 32 characters followed by ... if longer"
+        },
+        {
+          "path": "failed[].market",
+          "type": "string",
+          "description": "market of that subscription as you sent it, cut the same way; omitted when empty"
+        },
+        {
+          "path": "failed[].currency",
+          "type": "string",
+          "description": "currency of that subscription as you sent it, cut to 16 characters followed by ... if longer; omitted when empty"
+        },
+        {
+          "path": "failed[].code",
+          "type": "string",
+          "description": "why it did not take effect: invalid_channel, invalid_market, invalid_currency, invalid_depth, invalid_resolution, invalid_subscription, subscribe_failed or unsubscribe_failed"
+        },
+        {
+          "path": "failed[].error",
+          "type": "string",
+          "description": "human-readable message; its wording may change, so branch on code instead"
+        }
+      ],
       "status": "released"
     },
     {
       "name": "pong",
+      "fields": [
+        {
+          "path": "e",
+          "type": "string",
+          "description": "event"
+        },
+        {
+          "path": "i",
+          "type": "string",
+          "description": "the id you sent with the command; omitted when you sent none"
+        },
+        {
+          "path": "T",
+          "type": "number",
+          "description": "time the message was sent, unix timestamp in milliseconds"
+        }
+      ],
       "status": "released"
     },
     {
       "name": "subscribed",
+      "fields": [
+        {
+          "path": "e",
+          "type": "string",
+          "description": "event"
+        },
+        {
+          "path": "s",
+          "type": "array",
+          "description": "subscriptions that took effect"
+        },
+        {
+          "path": "s[]",
+          "type": "object",
+          "description": "one subscription"
+        },
+        {
+          "path": "s[].channel",
+          "type": "string",
+          "description": "channel"
+        },
+        {
+          "path": "s[].market",
+          "type": "string",
+          "description": "market; omitted for market_status and pool_quota"
+        },
+        {
+          "path": "s[].depth",
+          "type": "number",
+          "description": "order book depth; only for book"
+        },
+        {
+          "path": "s[].resolution",
+          "type": "string",
+          "description": "kline resolution; only for kline"
+        },
+        {
+          "path": "s[].currency",
+          "type": "string",
+          "description": "currency; only for pool_quota"
+        },
+        {
+          "path": "failed",
+          "type": "array",
+          "description": "subscriptions of the command that did not take effect; omitted when every subscription took effect"
+        },
+        {
+          "path": "failed[]",
+          "type": "object",
+          "description": "one subscription that did not take effect"
+        },
+        {
+          "path": "failed[].index",
+          "type": "number",
+          "description": "position of the subscription in the subscriptions array of the command, starting at 0"
+        },
+        {
+          "path": "failed[].channel",
+          "type": "string",
+          "description": "channel of that subscription as you sent it, cut to 32 characters followed by ... if longer"
+        },
+        {
+          "path": "failed[].market",
+          "type": "string",
+          "description": "market of that subscription as you sent it, cut the same way; omitted when empty"
+        },
+        {
+          "path": "failed[].currency",
+          "type": "string",
+          "description": "currency of that subscription as you sent it, cut to 16 characters followed by ... if longer; omitted when empty"
+        },
+        {
+          "path": "failed[].code",
+          "type": "string",
+          "description": "why it did not take effect: invalid_channel, invalid_market, invalid_currency, invalid_depth, invalid_resolution, invalid_subscription, subscribe_failed or unsubscribe_failed"
+        },
+        {
+          "path": "failed[].error",
+          "type": "string",
+          "description": "human-readable message; its wording may change, so branch on code instead"
+        },
+        {
+          "path": "i",
+          "type": "string",
+          "description": "the id you sent with the command; omitted when you sent none"
+        },
+        {
+          "path": "T",
+          "type": "number",
+          "description": "time the message was sent, unix timestamp in milliseconds"
+        }
+      ],
       "status": "released"
     },
     {
       "name": "unsubscribed",
+      "fields": [
+        {
+          "path": "e",
+          "type": "string",
+          "description": "event"
+        },
+        {
+          "path": "s",
+          "type": "array",
+          "description": "subscriptions that were removed"
+        },
+        {
+          "path": "s[]",
+          "type": "object",
+          "description": "one subscription"
+        },
+        {
+          "path": "s[].channel",
+          "type": "string",
+          "description": "channel"
+        },
+        {
+          "path": "s[].market",
+          "type": "string",
+          "description": "market; omitted for market_status and pool_quota"
+        },
+        {
+          "path": "s[].depth",
+          "type": "number",
+          "description": "order book depth; only for book"
+        },
+        {
+          "path": "s[].resolution",
+          "type": "string",
+          "description": "kline resolution; only for kline"
+        },
+        {
+          "path": "s[].currency",
+          "type": "string",
+          "description": "currency; only for pool_quota"
+        },
+        {
+          "path": "failed",
+          "type": "array",
+          "description": "subscriptions of the command that did not take effect; omitted when every subscription took effect"
+        },
+        {
+          "path": "failed[]",
+          "type": "object",
+          "description": "one subscription that did not take effect"
+        },
+        {
+          "path": "failed[].index",
+          "type": "number",
+          "description": "position of the subscription in the subscriptions array of the command, starting at 0"
+        },
+        {
+          "path": "failed[].channel",
+          "type": "string",
+          "description": "channel of that subscription as you sent it, cut to 32 characters followed by ... if longer"
+        },
+        {
+          "path": "failed[].market",
+          "type": "string",
+          "description": "market of that subscription as you sent it, cut the same way; omitted when empty"
+        },
+        {
+          "path": "failed[].currency",
+          "type": "string",
+          "description": "currency of that subscription as you sent it, cut to 16 characters followed by ... if longer; omitted when empty"
+        },
+        {
+          "path": "failed[].code",
+          "type": "string",
+          "description": "why it did not take effect: invalid_channel, invalid_market, invalid_currency, invalid_depth, invalid_resolution, invalid_subscription, subscribe_failed or unsubscribe_failed"
+        },
+        {
+          "path": "failed[].error",
+          "type": "string",
+          "description": "human-readable message; its wording may change, so branch on code instead"
+        },
+        {
+          "path": "i",
+          "type": "string",
+          "description": "the id you sent with the command; omitted when you sent none"
+        },
+        {
+          "path": "T",
+          "type": "number",
+          "description": "time the message was sent, unix timestamp in milliseconds"
+        }
+      ],
       "status": "released"
     }
   ],
