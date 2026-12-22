@@ -7,7 +7,9 @@
 // and everything between the two markers is replaced. Text outside the
 // markers is never touched. `fields channel=<name>` describes the messages of
 // a public channel, `fields filter=<name>` the messages a private filter
-// emits, and `filters` lists every private filter with a link to its table.
+// emits, `fields command=<event>` the response to a command, such as
+// `subscribed` or `error`, and `filters` lists every private filter with a
+// link to its table.
 //
 // Usage: node scripts/ws-docs.js [--check]
 //   --check  change nothing; exit 1 if any page is out of date
@@ -34,8 +36,12 @@ function messagesFor(args, where) {
     const filter = surface.filters.find((f) => f.name === args.filter);
     if (!filter) throw new Error(`${where}: no filter named ${args.filter}`);
     messages = filter.emits.map((event) => surface.messages.find((m) => m.channel === 'user' && m.event === event));
+  } else if (args.command) {
+    const event = surface.command_events.find((e) => e.name === args.command);
+    if (!event) throw new Error(`${where}: no command event named ${args.command}`);
+    messages = [{ id: `command.${event.name}`, event: event.name, fields: event.fields }];
   } else {
-    throw new Error(`${where}: a fields block needs channel=<name> or filter=<name>`);
+    throw new Error(`${where}: a fields block needs channel=<name>, filter=<name> or command=<event>`);
   }
 
   if (messages.length === 0 || messages.some((m) => !m)) {
@@ -152,7 +158,7 @@ function main() {
   const filterLocations = locateFilters(pages);
 
   const stale = [];
-  const covered = { channel: new Set(), filter: new Set() };
+  const covered = { channel: new Set(), filter: new Set(), command: new Set() };
 
   for (const page of pages) {
     const file = path.join(root, page);
@@ -161,6 +167,7 @@ function main() {
       const args = parseArgs(argText);
       if (args.channel) covered.channel.add(args.channel);
       if (args.filter) covered.filter.add(args.filter);
+      if (args.command) covered.command.add(args.command);
       return begin + render(kind, args, `${page} ${kind}${argText}`, filterLocations) + end;
     });
 
@@ -172,6 +179,7 @@ function main() {
   const uncovered = [
     ...surface.channels.filter((c) => c.name !== 'user' && !covered.channel.has(c.name)).map((c) => `channel=${c.name}`),
     ...surface.filters.filter((f) => !covered.filter.has(f.name)).map((f) => `filter=${f.name}`),
+    ...surface.command_events.filter((e) => e.fields && !covered.command.has(e.name)).map((e) => `command=${e.name}`),
   ];
   if (uncovered.length > 0) {
     throw new Error(`no page has a generated block for: ${uncovered.join(', ')}`);

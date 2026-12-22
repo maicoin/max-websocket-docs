@@ -25,6 +25,31 @@ Send a `sub` action with the channels you want. `id` is optional: any string you
   "T": 123456789
 }
 ```
+### Field
+
+<!-- ws:begin fields command=subscribed -->
+| Field | Type | Description |
+|---|---|---|
+| `e` | string | event, `subscribed` |
+| `s` | array | subscriptions that took effect |
+| `s[]` | object | one subscription |
+| `s[].channel` | string | channel |
+| `s[].market` | string | market; omitted for market_status and pool_quota |
+| `s[].depth` | number | order book depth; only for book |
+| `s[].resolution` | string | kline resolution; only for kline |
+| `s[].currency` | string | currency; only for pool_quota |
+| `failed` | array | subscriptions of the command that did not take effect; omitted when every subscription took effect |
+| `failed[]` | object | one subscription that did not take effect |
+| `failed[].index` | number | position of the subscription in the subscriptions array of the command, starting at 0 |
+| `failed[].channel` | string | channel of that subscription as you sent it, cut to 32 characters followed by ... if longer |
+| `failed[].market` | string | market of that subscription as you sent it, cut the same way; omitted when empty |
+| `failed[].currency` | string | currency of that subscription as you sent it, cut to 16 characters followed by ... if longer; omitted when empty |
+| `failed[].code` | string | why it did not take effect: invalid_channel, invalid_market, invalid_currency, invalid_depth, invalid_resolution, invalid_subscription, subscribe_failed or unsubscribe_failed |
+| `failed[].error` | string | human-readable message; its wording may change, so branch on code instead |
+| `i` | string | the id you sent with the command; omitted when you sent none |
+| `T` | number | time the message was sent, unix timestamp in milliseconds |
+<!-- ws:end -->
+
 ## Subscribe failures
 A subscription that does not take effect, for example because its market does not exist, is reported in `failed`. Each entry names the subscription by its position in your `subscriptions` array, so you can tell which one failed even when several share a market.
 
@@ -83,15 +108,7 @@ When no subscription takes effect, you receive only the `error` message, and it 
 
 If the subscriptions took effect but their snapshots cannot be loaded, you receive an `error` message with `E-1003: cannot load data`. The subscriptions stay in effect and updates keep arriving; this is not reported in `failed`.
 
-### Field
-| Key | Type | Description |
-| --- | --- | --- |
-| `index` | number | Position of the subscription in the `subscriptions` array of your command, starting at 0. |
-| `channel` | string | Channel of that subscription as you sent it, cut to 32 characters followed by `...` if longer. |
-| `market` | string | Market of that subscription as you sent it, cut the same way; omitted when empty. |
-| `currency` | string | Currency of that subscription as you sent it, cut to 16 characters followed by `...` if longer; omitted when empty. |
-| `code` | string | Why it failed; see the table below. |
-| `error` | string | Human-readable message. Its wording may change, so branch on `code` instead. |
+The fields of a `failed` entry are in the field tables of the [`subscribed` response](#subscribe-success-response) and of the [error response](/#error-response).
 
 ### Code
 | Code | Description |
@@ -129,6 +146,31 @@ If the subscriptions took effect but their snapshots cannot be loaded, you recei
   "T": 123456789
 }
 ```
+
+### Field
+
+<!-- ws:begin fields command=unsubscribed -->
+| Field | Type | Description |
+|---|---|---|
+| `e` | string | event, `unsubscribed` |
+| `s` | array | subscriptions that were removed |
+| `s[]` | object | one subscription |
+| `s[].channel` | string | channel |
+| `s[].market` | string | market; omitted for market_status and pool_quota |
+| `s[].depth` | number | order book depth; only for book |
+| `s[].resolution` | string | kline resolution; only for kline |
+| `s[].currency` | string | currency; only for pool_quota |
+| `failed` | array | subscriptions of the command that did not take effect; omitted when every subscription took effect |
+| `failed[]` | object | one subscription that did not take effect |
+| `failed[].index` | number | position of the subscription in the subscriptions array of the command, starting at 0 |
+| `failed[].channel` | string | channel of that subscription as you sent it, cut to 32 characters followed by ... if longer |
+| `failed[].market` | string | market of that subscription as you sent it, cut the same way; omitted when empty |
+| `failed[].currency` | string | currency of that subscription as you sent it, cut to 16 characters followed by ... if longer; omitted when empty |
+| `failed[].code` | string | why it did not take effect: invalid_channel, invalid_market, invalid_currency, invalid_depth, invalid_resolution, invalid_subscription, subscribe_failed or unsubscribe_failed |
+| `failed[].error` | string | human-readable message; its wording may change, so branch on code instead |
+| `i` | string | the id you sent with the command; omitted when you sent none |
+| `T` | number | time the message was sent, unix timestamp in milliseconds |
+<!-- ws:end -->
 
 ## Unsubscribe failures
 An `unsub` command reports failures in `failed` the same way: when some subscriptions are removed, you receive the `unsubscribed` message with `failed`, then one `error` message; when none are, you receive only the `error` message, carrying `failed`. A subscription without a `channel` fails with `invalid_channel`.
