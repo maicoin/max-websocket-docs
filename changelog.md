@@ -11,6 +11,10 @@
 * An `unsub` subscription without a `channel` is reported as failed instead of being acknowledged.
 * Channel, market and resolution values repeated in error messages are cut to 32 characters, followed by `...`.
 
+### Documentation
+* The responses to commands have field tables, generated from `ws_surface.json` like those of the channels: `subscribed`, `unsubscribed`, `authenticated`, `pong` and the error response. `ws_surface.json` is now version 4 and describes their fields under `command_events`.
+* The `ping` action and its `pong` response are documented.
+
 ## 26.85.0 (2026-10-13)
 
 ### Documentation

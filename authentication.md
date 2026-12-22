@@ -72,3 +72,13 @@ If `filters` is omitted or empty, you receive `order`, `trade` and `account`. Ev
   "T": 1591686735192
 }
 ```
+
+### Field
+
+<!-- ws:begin fields command=authenticated -->
+| Field | Type | Description |
+|---|---|---|
+| `e` | string | event, `authenticated` |
+| `i` | string | the id you sent with the command; omitted when you sent none |
+| `T` | number | time the message was sent, unix timestamp in milliseconds |
+<!-- ws:end -->
