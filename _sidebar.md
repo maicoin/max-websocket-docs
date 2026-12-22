@@ -4,6 +4,7 @@
   * [Error response](/#error-response)
 * [Public Channels](public_channels.md)
   * [Subscribe](public_channels.md#subscribe)
+  * [Subscribe failures](public_channels.md#subscribe-failures)
   * [UnSubscribe](public_channels.md#unsubscribe)
   * [Orderbook](public_orderbook.md#orderbook-subscription)
   * [Trade](public_trade.md#trade-subscription)
