@@ -14,6 +14,10 @@
 ### Bug Fixes
 * When a `sub` command listed `pool_quota` before `ticker`, a `ticker` snapshot could carry the data of another subscription in the same command, and ticker data could arrive as a message without `c` or `e`. Each snapshot now matches its subscription.
 
+### Documentation
+* The responses to commands have field tables, generated from `ws_surface.json` like those of the channels: `subscribed`, `unsubscribed`, `authenticated`, `pong` and the error response. `ws_surface.json` is now version 4 and describes their fields under `command_events`.
+* The `ping` action and its `pong` response are documented.
+
 ## 26.85.0 (2026-10-13)
 
 ### Documentation
