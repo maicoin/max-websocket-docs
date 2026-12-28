@@ -110,6 +110,8 @@ If you get an error response, its messages are collected in an array.
 }
 ```
 
+For a `sub` or `unsub` command in which no subscription took effect, the error also carries `failed`, which tells you which subscriptions failed and why; see [Subscribe failures](public_channels.md#subscribe-failures).
+
 ### Example
 
 When you send a command with invalid action, you will get following error message:
@@ -127,6 +129,8 @@ When you send a command with invalid action, you will get following error messag
 
 | code | error message                                    | description             
 | ---- | ------------------------------------------------ | ------------------- 
+| 1000 | cannot subscribe                                 | A valid subscription could not take effect. Try again later.
+| 1003 | cannot load data                                 | The snapshots of your subscriptions could not be loaded. The subscriptions are still in effect.
 | 1004 | invalid action                                   | The action in `action` field is not supported.
 | 1005 | invalid json                                     | The command is not in a valid JSON format.
 | 1006 | invalid nonce (difference of 30 seconds or more) | The difference between the nonce you provided and the server's nonce is more than 30 seconds.
