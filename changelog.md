@@ -1,4 +1,4 @@
-## Unreleased (2026-12-22)
+## Unreleased (2027-01-06)
 
 ### New Features
 * `sub` and `unsub` responses report every subscription that did not take effect in `failed`: its position in your command (`index`), a `code` you can act on, and a message. See [Subscribe failures](public_channels.md#subscribe-failures). A response in which every subscription took effect is unchanged.
