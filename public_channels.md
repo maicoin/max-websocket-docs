@@ -40,7 +40,7 @@ A subscription that does not take effect, for example because its market does no
 }
 ```
 
-When some subscriptions take effect, you receive the `subscribed` message with `failed`, then one `error` message that lists the same errors in `E`, then the snapshots of the subscriptions that took effect:
+When some subscriptions take effect, you receive the `subscribed` message with `failed`, then one `error` message for the failed subscriptions, which lists their error messages in `E` (a single `E-1000: cannot subscribe` covers every `subscribe_failed` entry), then the snapshots of the subscriptions that took effect:
 
 ```json
 {
@@ -81,7 +81,7 @@ When no subscription takes effect, you receive only the `error` message, and it 
 
 `s` lists only the subscriptions that took effect, and `failed` is omitted when every subscription took effect. A subscription sent twice in one command is listed once in `s` and its snapshot is sent once.
 
-If the subscriptions took effect but their snapshots cannot be loaded, you receive an `error` message with `E-1003: cannot load data`. The subscriptions stay in effect and updates keep arriving; this is not reported in `failed`.
+If the subscriptions took effect but their snapshots cannot be loaded, you receive a separate `error` message with `E-1003: cannot load data`. The subscriptions stay in effect and updates keep arriving; this is not reported in `failed`.
 
 ### Field
 | Key | Type | Description |

@@ -5,7 +5,7 @@
 
 ### Changes
 * `s` in `subscribed` lists only the subscriptions that took effect. A subscription sent twice in one command is listed once, and its snapshot is sent once.
-* When some subscriptions of a `sub` command fail, you receive the `subscribed` message first, then a single `error` message, then the snapshots. Before, the order could vary and the `error` message could be repeated.
+* When some subscriptions of a `sub` command fail, you receive the `subscribed` message first, then a single `error` message for the failed subscriptions, then the snapshots. Before, the order could vary and the `error` message could be repeated.
 * When no subscription of a `sub` command takes effect, you receive only the `error` message, never a `subscribed` message.
 * When some subscriptions of an `unsub` command fail, the `unsubscribed` message now comes before the `error` message, as for `sub`.
 * An `unsub` subscription without a `channel` is reported as failed instead of being acknowledged.
