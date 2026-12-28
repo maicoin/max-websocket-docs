@@ -31,6 +31,28 @@ ws.on('pong', function incoming(data) {
 });
 ```
 
+You can also send a `ping` action to check that the server answers.
+
+```json
+{"action": "ping", "id": "client1"}
+```
+
+The server replies with `pong`:
+
+```json
+{"e": "pong", "i": "client1", "T": 1678096431125}
+```
+
+### Field
+
+<!-- ws:begin fields command=pong -->
+| Field | Type | Description |
+|---|---|---|
+| `e` | string | event, `pong` |
+| `i` | string | the id you sent with the command; omitted when you sent none |
+| `T` | number | time the message was sent, unix timestamp in milliseconds |
+<!-- ws:end -->
+
 ## IP Rate limit
 - Receiving a 429 response will result in an automatic IP ban; it is your responsibility to refrain from spamming.
 - A `Retry-After` header is included in 429 responses, indicating the Unix timestamp in seconds for when you can reconnect.
@@ -111,6 +133,27 @@ If you get an error response, its messages are collected in an array.
 ```
 
 For a `sub` or `unsub` command in which no subscription took effect, the error also carries `failed`, which tells you which subscriptions failed and why; see [Subscribe failures](public_channels.md#subscribe-failures).
+
+### Field
+
+<!-- ws:begin fields command=error -->
+| Field | Type | Description |
+|---|---|---|
+| `e` | string | event, `error` |
+| `E` | array | error messages |
+| `E[]` | string | one error message, starting with its error code, such as E-1004, when it has one |
+| `i` | string | the id you sent with the command; empty when you sent none |
+| `T` | number | time the message was sent, unix timestamp in milliseconds |
+| `co` | number | always 0; the error code is part of each message in E |
+| `failed` | array | subscriptions of the command that did not take effect; only on the error of a sub or unsub command in which no subscription took effect |
+| `failed[]` | object | one subscription that did not take effect |
+| `failed[].index` | number | position of the subscription in the subscriptions array of the command, starting at 0 |
+| `failed[].channel` | string | channel of that subscription as you sent it, cut to 32 characters followed by ... if longer |
+| `failed[].market` | string | market of that subscription as you sent it, cut the same way; omitted when empty |
+| `failed[].currency` | string | currency of that subscription as you sent it, cut to 16 characters followed by ... if longer; omitted when empty |
+| `failed[].code` | string | why it did not take effect: invalid_channel, invalid_market, invalid_currency, invalid_depth, invalid_resolution, invalid_subscription, subscribe_failed or unsubscribe_failed |
+| `failed[].error` | string | human-readable message; its wording may change, so branch on code instead |
+<!-- ws:end -->
 
 ### Example
 
