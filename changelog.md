@@ -11,6 +11,9 @@
 * An `unsub` subscription without a `channel` is reported as failed instead of being acknowledged.
 * Channel, market and resolution values repeated in error messages are cut to 32 characters, followed by `...`.
 
+### Bug Fixes
+* When a `sub` command listed `pool_quota` before `ticker`, a `ticker` snapshot could carry the data of another subscription in the same command, and ticker data could arrive as a message without `c` or `e`. Each snapshot now matches its subscription.
+
 ## 26.85.0 (2026-10-13)
 
 ### Documentation
